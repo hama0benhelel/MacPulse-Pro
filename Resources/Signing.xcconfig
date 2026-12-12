@@ -1,0 +1,7 @@
+// For a team-signed build, set DEVELOPMENT_TEAM and use
+// <TEAM_ID>.com.macpulsepro.desktop in both targets via MACPULSE_APP_GROUP.
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+MACPULSE_APP_GROUP = group.com.macpulsepro.desktop
+REGISTER_APP_GROUPS = NO
