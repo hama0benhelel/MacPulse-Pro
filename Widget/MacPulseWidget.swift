@@ -48,7 +48,7 @@ struct MacPulseWidget: Widget {
                 .widgetURL(WidgetSnapshotStore.dashboardURL)
         }
         .configurationDisplayName("MacPulse Pro")
-        .description("Consultez le dernier relevé du CPU, de la mémoire et de l’activité de votre Mac.")
+        .description(Text(verbatim: Localization.text("Consultez le dernier relevé du CPU, de la mémoire et de l’activité de votre Mac.")))
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
         .contentMarginsDisabled()
     }
@@ -150,7 +150,7 @@ struct PulseWidgetView: View {
         let layout = family == .systemMedium ? AnyLayout(HStackLayout(spacing: 3)) :
             AnyLayout(VStackLayout(alignment: .leading, spacing: 1))
         return layout {
-            Text(LocalizedStringKey(title)).fontWeight(.semibold).foregroundStyle(palette(tint))
+            Text(verbatim: Localization.text(title)).fontWeight(.semibold).foregroundStyle(palette(tint))
             HStack(spacing: 5) {
                 Text("\(firstArrow) \(MetricFormat.rate(first))")
                     .accessibilityLabel("\(Localization.text(firstLabel)) \(MetricFormat.rate(first))")
@@ -169,7 +169,7 @@ struct PulseWidgetView: View {
         let points = entry.snapshot?.history ?? []
         let start = entry.date.addingTimeInterval(-LocalWidgetHistoryStore.window)
         return VStack(alignment: .leading, spacing: 2) {
-            Text(LocalizedStringKey(title)).font(.caption2)
+            Text(verbatim: Localization.text(title)).font(.caption2)
             HistoryChart(samples: entry.isLocal ? points.filter { $0.date >= start } : points,
                          lines: [.init(name: "Historique \(title)", tint: palette(tint), value: value)],
                          ceiling: 1, maximumGap: entry.isLocal ? 60 * 60 : nil,
@@ -204,7 +204,7 @@ struct PulseWidgetView: View {
                     }
                 }
             } else {
-                Text("Aucun relevé")
+                Text(verbatim: Localization.text("Aucun relevé"))
             }
         }
         .font(.system(size: 10, weight: .medium))

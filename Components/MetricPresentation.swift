@@ -84,7 +84,7 @@ struct MetricRing: View {
                 .padding(4)
             }
             .frame(width: diameter, height: diameter)
-            Text(LocalizedStringKey(title)).font(.system(size: 10, weight: .medium)).lineLimit(1)
+            Text(verbatim: Localization.text(title)).font(.system(size: 10, weight: .medium)).lineLimit(1)
                 .foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .ignore)
@@ -102,7 +102,7 @@ struct MetricBar: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline) {
-                Text(LocalizedStringKey(title)).fontWeight(.medium)
+                Text(verbatim: Localization.text(title)).fontWeight(.medium)
                 Spacer(minLength: 3)
                 Text(detail).monospacedDigit().foregroundStyle(.secondary)
             }
@@ -168,7 +168,7 @@ struct HistoryChart: View {
         if samples.count < 2 || !lines.contains(where: { line in
             samples.lazy.filter { $0[keyPath: line.value] != nil }.prefix(2).count == 2
         }) {
-            Text(LocalizedStringKey(emptyMessage)).font(.caption2).foregroundStyle(.secondary)
+            Text(verbatim: Localization.text(emptyMessage)).font(.caption2).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
             let maxValue = ceiling ?? max(1, lines.flatMap { line in
